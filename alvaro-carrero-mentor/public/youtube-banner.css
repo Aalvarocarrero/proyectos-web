@@ -231,3 +231,56 @@ input[type=submit],button[type=submit]{
 .yt-btn:hover,.footer nav a:hover{transform:translateY(-3px);box-shadow:0 22px 44px rgba(28,29,27,.24),inset 0 1px 0 #fff}
 .yt-btn:active,.footer nav a:active{transform:scale(.96)}
 @media(prefers-reduced-motion:reduce){.yt-btn,.button,.yt-subscribe,.footer nav a{transition:none}}
+
+/* ===== v20 visual fix (2026-12-15): readable glass, brand colour, contrast,
+   mentoring padding, footer grid. Visual only. ===== */
+/* 2. Liquid Glass with enough opacity to read: background text no longer
+   shows through header, wordmark pill, menu sheet, cards or circles. */
+:root{--glass:linear-gradient(135deg,rgba(255,255,255,.94),rgba(250,248,242,.86));
+--glass-dark:linear-gradient(135deg,rgba(58,59,55,.94),rgba(40,41,39,.90))}
+.header[data-navigation],.fb-header[data-navigation]{
+ background:linear-gradient(135deg,rgba(250,248,242,.97),rgba(245,242,235,.93))}
+.header .wordmark,.footer .wordmark{
+ background:linear-gradient(135deg,rgba(255,255,255,.96),rgba(250,248,242,.90))}
+.yt-btn,.yt-group+.yt-group .yt-btn,.footer nav a{
+ background:linear-gradient(135deg,rgba(255,255,255,.97),rgba(250,248,242,.90))}
+.yt-btn:hover,.yt-group+.yt-group .yt-btn:hover{background:#fff}
+@media(max-width:1060px){
+ [data-navigation] [data-site-nav]{
+  background:linear-gradient(160deg,rgba(252,250,246,.98),rgba(245,242,235,.96))}
+ /* Wordmark pill and menu pill never collide on small screens. */
+ .header[data-navigation],.fb-header[data-navigation]{gap:10px}
+ .header .wordmark{font-size:20px;padding:7px 14px;min-width:0;letter-spacing:-.5px}
+ .header .wordmark span{font-size:6.5px;letter-spacing:.8px;margin-top:3px}
+ [data-nav-toggle].site-menu-toggle{flex:none;padding:10px 14px;
+  background:linear-gradient(135deg,rgba(255,255,255,.97),rgba(250,248,242,.92))}
+}
+@media(max-width:380px){.header .wordmark{font-size:18px;padding:6px 12px}}
+/* 3. Brand colours in banner AND footer (specificity beats the social-row
+   ink rule that turned Instagram/Facebook/Pinterest/LinkedIn black). */
+.yt-group .yt-btn[href*="spotify.com"] svg{color:#1db954}
+.yt-group .yt-btn[href*="podcasts.apple.com"] svg{color:#872ec4}
+.yt-group .yt-btn[href*="music.amazon"] svg{color:#ff9900}
+.yt-group .yt-btn[href*="youtube.com"] svg,.footer nav a[href*="youtube.com"] svg{color:#ff0000}
+.yt-group .yt-btn[href*="instagram.com"] svg,.footer nav a[href*="instagram.com"] svg{color:#d62976}
+.yt-group .yt-btn[href*="tiktok.com"] svg,.footer nav a[href*="tiktok.com"] svg{color:#111;filter:drop-shadow(1.5px 0 0 rgba(37,244,238,.85)) drop-shadow(-1.5px 0 0 rgba(254,44,85,.85))}
+.yt-group .yt-btn[href*="facebook.com"] svg,.footer nav a[href*="facebook.com"] svg{color:#1877f2}
+.yt-group .yt-btn[href*="threads.com"] svg,.footer nav a[href*="threads.com"] svg{color:#000}
+.yt-group .yt-btn[href*="x.com"] svg,.footer nav a[href*="x.com"] svg{color:#000}
+.yt-group .yt-btn[href*="pinterest.com"] svg,.footer nav a[href*="pinterest.com"] svg{color:#e60023}
+.yt-group .yt-btn[href*="linkedin.com"] svg,.footer nav a[href*="linkedin.com"] svg{color:#0a66c2}
+/* 4. Subscribe / channel contrast on the dark banner. */
+.yt-subscribe{background:#f5f2eb;color:#1c1d1b;border-color:#f5f2eb}
+.yt-subscribe:hover{background:#d8c49a;border-color:#d8c49a;color:#1c1d1b}
+.yt-subscribe svg{color:#ff0000}
+.yt-channel-link{background:rgba(28,29,27,.72);color:#f5f2eb;
+ border:1px solid rgba(245,242,235,.65);padding:12px 22px;text-decoration:none}
+.yt-channel-link:hover{border-color:#d8c49a;color:#fff}
+/* 5. Mentoring cards: real inner padding, button never clipped. */
+.mentoring-grid>*{padding:30px}
+.mentoring-grid .button{gap:18px;max-width:100%}
+@media(max-width:760px){.mentoring-grid>*{padding:24px}}
+/* 6. Footer: 3x2 circle grid (Pinterest no longer alone), breathing text. */
+.footer nav{display:grid;grid-template-columns:repeat(3,64px);gap:12px;justify-content:start}
+.footer-bottom{flex-wrap:wrap;gap:8px 28px;line-height:1.8}
+.footer p{line-height:1.9}

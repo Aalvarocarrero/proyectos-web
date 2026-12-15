@@ -69,8 +69,6 @@
   if(samePage){event.preventDefault();const heading=document.querySelector('main h1')||document.querySelector('main');if(heading){heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true});heading.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}}
  });
  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&button.getAttribute('aria-expanded')==='true'){event.preventDefault();close(true)}});
- document.addEventListener('pointerdown',event=>{if(!header.contains(event.target))close()});
- document.addEventListener('focusin',event=>{if(!header.contains(event.target))close()});
  window.addEventListener('pageshow',()=>close());
  window.addEventListener('pagehide',()=>close());
  window.addEventListener('popstate',()=>close());
@@ -79,4 +77,5 @@
  close();
 })();
 
-/* menu-scroll-lock v18 */
+/* menu-scroll-lock v20: no pointerdown/focusin close (a scroll gesture
+   starting outside the sheet closed the menu and freed the background) */

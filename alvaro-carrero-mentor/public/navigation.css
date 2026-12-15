@@ -46,3 +46,8 @@ main [id],main h1,section[id],form[id]{scroll-margin-top:16px}
 /* Menu open: background frozen, sheet scrolls inside (Liquid Glass). */
 html.site-menu-open,html.site-menu-open body{overscroll-behavior:none}
 html.site-menu-open [data-navigation] [data-site-nav]{touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+
+/* v20: menu open = background absolutely fixed (touch-action kills the
+   scroll gesture outside the sheet; sheet still scrolls inside). */
+html.site-menu-open body{touch-action:pinch-zoom}
+html.site-menu-open [data-navigation] [data-site-nav]{touch-action:pan-y pinch-zoom}
