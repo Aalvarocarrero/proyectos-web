@@ -570,3 +570,13 @@ transform:translateY(-6px);background:rgba(255,255,255,.72)!important}
 .gallery-action span::after{
  position:absolute!important;left:50%!important;top:50%!important;
  margin:0!important;transform:translate(-42%,-50%)!important}
+
+
+/* v34 — Reflexiones: 4 videos YouTube, portada vertical, texto dentro de la casilla */
+.gallery .reflection-card{overflow:hidden!important;box-sizing:border-box!important;padding:0 0 28px!important}
+.gallery .reflection-card .image-button{display:block;border:0!important;border-radius:26px 26px 0 0!important;overflow:hidden!important}
+.gallery .reflection-card .gallery-media{height:clamp(300px,44svh,380px)!important}
+.gallery .reflection-card img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important}
+.gallery .reflection-card .tag{padding:0 26px!important;margin:22px 0 10px!important;box-sizing:border-box!important}
+.gallery .reflection-card h3{padding:0 26px!important;margin:0!important;max-width:none!important;box-sizing:border-box!important;overflow-wrap:break-word}
+@media(max-width:760px){.gallery .reflection-card{padding-bottom:26px!important}.gallery .reflection-card .tag,.gallery .reflection-card h3{padding-left:24px!important;padding-right:24px!important}.gallery .reflection-card .gallery-media{height:clamp(300px,46svh,360px)!important}}
