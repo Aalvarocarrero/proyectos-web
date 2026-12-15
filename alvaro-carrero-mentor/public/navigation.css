@@ -51,3 +51,10 @@ html.site-menu-open [data-navigation] [data-site-nav]{touch-action:pan-y;overscr
    scroll gesture outside the sheet; sheet still scrolls inside). */
 html.site-menu-open body{touch-action:pinch-zoom}
 html.site-menu-open [data-navigation] [data-site-nav]{touch-action:pan-y pinch-zoom}
+
+/* v21: menu open = background absolutely fixed. Body is frozen by JS;
+   header pinned to viewport top so pill+sheet stay put; sheet scrolls inside. */
+html.site-menu-open{overflow:hidden;overscroll-behavior:none}
+html.site-menu-open body{overflow:hidden;touch-action:none}
+html.site-menu-open [data-navigation]{position:fixed;top:0;left:0;right:0;z-index:80}
+html.site-menu-open [data-navigation] [data-site-nav]{touch-action:pan-y pinch-zoom;overscroll-behavior:contain}

@@ -284,3 +284,57 @@ input[type=submit],button[type=submit]{
 .footer nav{display:grid;grid-template-columns:repeat(3,64px);gap:12px;justify-content:start}
 .footer-bottom{flex-wrap:wrap;gap:8px 28px;line-height:1.8}
 .footer p{line-height:1.9}
+
+/* ===== v21 visual fix: no ghosts, padding, footer gap, no overflow ===== */
+/* Glass nearly opaque: no background text ghosts, blur identity kept. */
+:root{--glass:linear-gradient(135deg,rgba(255,255,255,.985),rgba(250,248,242,.965));
+--glass-dark:linear-gradient(135deg,rgba(58,59,55,.98),rgba(40,41,39,.97))}
+.header[data-navigation],.fb-header[data-navigation]{
+ background:linear-gradient(135deg,rgba(252,250,246,.99),rgba(245,242,235,.985))}
+.header .wordmark,.footer .wordmark,.yt-btn,.yt-group+.yt-group .yt-btn,.footer nav a,
+[data-nav-toggle].site-menu-toggle,.button,.text-link{
+ background:linear-gradient(135deg,rgba(255,255,255,.99),rgba(250,248,242,.975))}
+@media(max-width:1060px){
+ [data-navigation] [data-site-nav]{
+  background:linear-gradient(160deg,rgba(253,251,247,.995),rgba(245,242,235,.99))}}
+/* Mentoring: card + pill button real left padding, never clipped. */
+.mentoring-grid>*{padding:30px;min-width:0;overflow:hidden}
+.mentoring-grid .text-link,.mentoring .text-link{
+ padding:12px 22px;margin-left:0;max-width:100%;box-sizing:border-box;
+ white-space:normal;text-align:left}
+@media(max-width:760px){.mentoring-grid>*{padding:24px}}
+/* Footer: feedback + analytics preferences never stuck together. */
+.footer>a,.footer .legal+a{display:inline-flex;margin:10px 18px 10px 0}
+.footer [data-analytics-preferences],.footer button{
+ display:inline-flex;margin:10px 0 10px 4px;vertical-align:middle}
+.footer-bottom{gap:10px 32px}
+.footer p a{margin-right:6px}
+/* Enfoque/pillar cards: inner padding, paragraphs stacked (no overlap),
+   svg/text never clipped, at every width. */
+.pillar-grid{gap:22px;border-top:0}
+.pillar-grid article,.pillar-grid article+article{
+ padding:30px;min-width:0;overflow:hidden;border-left:1px solid var(--glass-edge)}
+.pillar-grid svg{max-width:100%}
+.pillar-grid h3,.pillar-grid p{overflow-wrap:break-word;max-width:100%}
+@media(max-width:760px){
+ .pillar-grid{grid-template-columns:minmax(0,1fr);gap:18px}
+ .pillar-grid article,.pillar-grid article+article{
+  padding:24px;display:grid;grid-template-columns:56px minmax(0,1fr);
+  column-gap:18px;row-gap:8px;border-bottom:1px solid var(--glass-edge)}
+ .pillar-grid .number{grid-column:1;grid-row:1}
+ .pillar-grid svg{grid-column:1;grid-row:2;width:52px;height:auto;margin:0}
+ .pillar-grid h3{grid-column:2;grid-row:1;margin:0}
+ .pillar-grid p{grid-column:2;max-width:none;margin:0}
+ .pillar-grid p:first-of-type{grid-row:2}
+ .pillar-grid p:last-of-type{grid-row:3}
+}
+/* Community section: restore side padding (community.css zeroed .wrap),
+   nothing overflows the viewport. */
+.community-section.wrap{
+ padding-left:clamp(24px,6vw,96px);padding-right:clamp(24px,6vw,96px);
+ box-sizing:border-box;max-width:1440px;overflow:hidden}
+.community-section h2,.community-section p{max-width:100%;overflow-wrap:break-word}
+.community-section .button{max-width:100%;box-sizing:border-box;white-space:normal}
+html,body{overflow-x:clip}
+img,svg,video{max-width:100%}
+.footer .analytics-preferences-link{display:inline-flex;margin:10px 0 10px 18px;vertical-align:middle}

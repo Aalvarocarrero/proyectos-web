@@ -36,7 +36,7 @@
   event.preventDefault();
  }
  function onScroll(){
-  if(lockedY===null||restoring||window.scrollY===lockedY)return;
+  if(lockedY===null||restoring||document.body.style.position==='fixed'||window.scrollY===lockedY)return;
   restoring=true;
   const root=document.documentElement,previous=root.style.scrollBehavior;
   root.style.scrollBehavior='auto';window.scrollTo(0,lockedY);root.style.scrollBehavior=previous;
@@ -45,14 +45,23 @@
  function lockScroll(){
   if(lockedY!==null)return;lockedY=window.scrollY;lastTouchY=null;
   document.documentElement.classList.add('site-menu-open');
+  // v21 absolute lock: freeze body in place (header pinned by CSS),
+  // so no gesture/wheel/keyboard can move the background at all.
+  const body=document.body;
+  body.style.position='fixed';body.style.top=(-lockedY)+'px';
+  body.style.left='0';body.style.right='0';body.style.width='100%';
   document.addEventListener('touchstart',onTouchStart,{passive:true});
   document.addEventListener('touchmove',onTouchMove,{passive:false});
   document.addEventListener('wheel',onWheel,{passive:false});
   window.addEventListener('scroll',onScroll,{passive:true});
  }
  function unlockScroll(){
-  if(lockedY===null)return;lockedY=null;lastTouchY=null;
+  if(lockedY===null)return;const y=lockedY;lockedY=null;lastTouchY=null;
   document.documentElement.classList.remove('site-menu-open');
+  const body=document.body;
+  body.style.position='';body.style.top='';body.style.left='';
+  body.style.right='';body.style.width='';
+  window.scrollTo(0,y);
   document.removeEventListener('touchstart',onTouchStart);
   document.removeEventListener('touchmove',onTouchMove);
   document.removeEventListener('wheel',onWheel);
@@ -77,5 +86,5 @@
  close();
 })();
 
-/* menu-scroll-lock v20: no pointerdown/focusin close (a scroll gesture
+/* menu-scroll-lock v21 absolute body freeze: no pointerdown/focusin close (a scroll gesture
    starting outside the sheet closed the menu and freed the background) */
