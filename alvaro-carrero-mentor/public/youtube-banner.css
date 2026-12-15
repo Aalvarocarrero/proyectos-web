@@ -338,3 +338,31 @@ input[type=submit],button[type=submit]{
 html,body{overflow-x:clip}
 img,svg,video{max-width:100%}
 .footer .analytics-preferences-link{display:inline-flex;margin:10px 0 10px 18px;vertical-align:middle}
+
+/* v22 — coincidencia con previsualización aprobada: ningún texto/enlace azul por defecto */
+:root{color-scheme:light;--paper:#f5f2eb;--paper-2:#ece7db;--ink:#282927;--ink-2:#33342f;--gold:#9b7738;--gold-dark:#7d5f28;--gold-light:#c9a45c;--line:#d6d1c6;--muted:#5c5c55}
+html,body{overflow-x:clip;max-width:100%}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a,a:link,a:visited,a:hover,a:active{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+a[x-apple-data-detectors],a[x-apple-data-detectors]:link,a[x-apple-data-detectors]:visited{color:inherit!important;text-decoration:none!important;font:inherit!important}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{background:#fffdf8;color:var(--ink);border-color:var(--line)}
+::placeholder{color:#7a7a72;opacity:1}
+.credit a,.kit-live a,.analytics-consent a,.community-main p a,.community-main li a,main p a:not(.button):not(.yt-btn):not(.yt-subscribe){color:var(--gold-dark);text-decoration:underline;text-decoration-color:var(--gold-light);text-underline-offset:3px}
+.dark a,.manifesto a,.subscribe-banner a,.yt-banner a{color:inherit}
+.yt-subscribe,.yt-subscribe:link,.yt-subscribe:visited{color:#1c1d1b}
+.yt-channel,.yt-channel:link,.yt-channel:visited{color:var(--paper)}
+.button.dark,.button.dark:link,.button.dark:visited{color:var(--paper)}
+.button:hover{color:#fff}
+.formkit-form a,.formkit-form a:visited,[class*="formkit"] a{color:var(--gold-dark)!important}
+.formkit-submit,[class*="formkit"] button{background:var(--ink)!important;color:var(--paper)!important;border-radius:999px!important}
+img,svg,video,iframe{max-width:100%}
+h1,h2,h3,p,li,a,span{overflow-wrap:break-word}
+.wrap,.community-main{padding-left:max(24px,6vw);padding-right:max(24px,6vw)}
+@media(max-width:760px){.wrap,.community-main{padding-left:24px;padding-right:24px}}
+/* Liquid Glass legible, misma identidad que demo */
+.header[data-navigation],.fb-header[data-navigation],[data-navigation] [data-site-nav],.yt-card,.yt-btn,.button,.day-card,.community-grid article,.mentoring-grid article,.question-card,.analytics-consent,.kit-live{backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%)}
+.yt-btn,.button,.yt-subscribe,.yt-channel,.circle-link,.rail-controls button{transition:transform .35s cubic-bezier(.34,1.56,.64,1),background .25s ease,color .25s ease,border-color .25s ease,box-shadow .25s ease}
+.yt-btn:active,.button:active,.yt-subscribe:active{transform:scale(.96)}
+@media(hover:hover){.yt-btn:hover,.button:hover{transform:translateY(-2px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
