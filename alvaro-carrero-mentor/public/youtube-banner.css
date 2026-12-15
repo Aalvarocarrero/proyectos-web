@@ -1,0 +1,55 @@
+
+/* YouTube banner + professional UI/UX layer (visual only, 2026-12-15).
+   Brand: paper #f5f2eb, ink #282927, gold #9b7738, Georgia + Montserrat.
+   Dark banner section so the video stands out like cinema against the light site. */
+:root{--paper:#f5f2eb;--ink:#282927;--gold:#9b7738;--line:#d6d1c6;--muted:#64645e}
+html{scroll-padding-top:96px}
+body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+a,button{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.header[data-navigation]{position:sticky;top:0;z-index:60;background:var(--paper)}
+.header nav a{min-height:44px;display:inline-flex;align-items:center}
+.button,.text-link{min-height:48px}
+footer a{min-height:44px;display:inline-flex;align-items:center}
+.yt-banner{background:#1c1d1b;color:#f5f2eb;padding:clamp(36px,6vw,72px) 0 clamp(40px,6vw,76px)}
+.yt-banner .eyebrow{color:#d8c49a}
+.yt-banner h2{color:#f5f2eb;max-width:16ch;margin:14px 0 14px}
+.yt-banner h2 em{color:#d8c49a}
+.yt-lead{max-width:62ch;color:#e8e2d4;font-size:16px;line-height:1.75;margin:0 0 8px}
+.yt-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:22px 0 30px}
+.yt-subscribe{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:14px 26px;background:#f5f2eb;color:#1c1d1b;font-weight:600;font-size:14px;border:1px solid #f5f2eb;border-radius:999px}
+.yt-subscribe:hover{background:#d8c49a;border-color:#d8c49a}
+.yt-subscribe svg{width:24px;height:24px;flex:none}
+.yt-channel-link{display:inline-flex;align-items:center;min-height:48px;color:#f5f2eb;text-decoration:underline;text-underline-offset:6px;font-size:14px}
+.yt-stage{display:grid;grid-template-columns:1fr 1.35fr 1fr;gap:18px;align-items:stretch}
+.yt-card{position:relative;display:flex;flex-direction:column;text-align:left;background:#262724;border:1px solid #3a3b37;border-radius:14px;overflow:hidden;color:#f5f2eb;padding:0;cursor:pointer;font:inherit;width:100%}
+.yt-card:hover{border-color:#9b7738}
+.yt-card .yt-thumb{position:relative;display:block;aspect-ratio:16/9;background:#111}
+.yt-card img{width:100%;height:100%;object-fit:cover;display:block}
+.yt-play{position:absolute;inset:0;display:grid;place-items:center}
+.yt-play span{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:rgba(28,29,27,.82);border:1px solid #d8c49a;color:#f5f2eb;font-size:22px;padding-left:4px}
+.yt-card.is-center .yt-play span{width:76px;height:76px;font-size:26px}
+.yt-meta{display:block;padding:16px 18px 18px}
+.yt-meta strong{display:block;font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(18px,2vw,23px);line-height:1.25;letter-spacing:-.02em}
+.yt-card.is-center .yt-meta strong{font-size:clamp(22px,2.6vw,30px)}
+.yt-meta small{display:block;margin-top:8px;color:#cfc7b4;font-size:12px;letter-spacing:.4px}
+.yt-frame{aspect-ratio:16/9;width:100%;border:0;display:block;background:#000}
+.yt-group{margin-top:38px;border-top:1px solid #3a3b37;padding-top:26px}
+.yt-group h3{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(24px,3vw,34px);letter-spacing:-.03em;margin:0 0 6px;color:#f5f2eb}
+.yt-group p{color:#cfc7b4;font-size:14px;margin:0 0 18px;max-width:62ch}
+.yt-buttons{display:flex;flex-wrap:wrap;gap:12px}
+.yt-btn{display:inline-flex;align-items:center;gap:11px;min-height:52px;padding:12px 20px;border:1px solid #55564f;border-radius:999px;color:#f5f2eb;font-size:14px;font-weight:600;background:rgba(245,242,235,.04)}
+.yt-btn:hover{border-color:#d8c49a;background:rgba(245,242,235,.1)}
+.yt-btn svg{width:22px;height:22px;flex:none}
+@media(max-width:860px){
+ .yt-stage{grid-template-columns:1fr}
+ .yt-card.is-center{order:-1}
+ .yt-banner{padding-top:34px}
+ .yt-actions{flex-direction:column;align-items:stretch}
+ .yt-subscribe{justify-content:center;width:100%}
+ .yt-channel-link{justify-content:center}
+ .yt-buttons{display:grid;grid-template-columns:1fr 1fr}
+ .yt-btn{justify-content:center;padding:12px 10px;font-size:13px}
+}
+@media(max-width:420px){.yt-buttons{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
