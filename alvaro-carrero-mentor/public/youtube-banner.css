@@ -524,3 +524,49 @@ transform:translateY(-6px);background:rgba(255,255,255,.72)!important}
 .yt-play,.yt-card:not(.is-center) .yt-play{position:absolute!important;inset:0!important;width:auto!important;height:auto!important}
 .yt-play::before,.yt-card:not(.is-center) .yt-play::before{position:absolute!important;inset:0!important;margin:auto!important;transform:none!important}
 .yt-play svg,.yt-card:not(.is-center) .yt-play svg{position:absolute!important;inset:0!important;margin:auto!important;transform:translateX(2px)!important}
+
+
+/* v32 — código demo exacto .play .disc / .mini-play: cristal CLARO translúcido
+   rgba(255,255,255,.14) principal, .16 pequeños, borde especular blanco,
+   blur(22px) saturate(175%), sombra especular. Sin disco oscuro opaco.
+   Centrado matemático: inset:0 + margin:auto (principal, pequeños, reflexiones). */
+.yt-play::before,.yt-card:not(.is-center) .yt-play::before{
+ background:linear-gradient(145deg,rgba(255,255,255,.30),rgba(255,255,255,.14) 55%,rgba(255,255,255,.08))!important;
+ border:1px solid rgba(255,255,255,.65)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.12),0 18px 40px rgba(0,0,0,.38)!important;
+ -webkit-backdrop-filter:blur(22px) saturate(175%)!important;backdrop-filter:blur(22px) saturate(175%)!important}
+.yt-card:not(.is-center) .yt-play::before{
+ background:linear-gradient(145deg,rgba(255,255,255,.32),rgba(255,255,255,.16) 55%,rgba(255,255,255,.09))!important;
+ border-color:rgba(255,255,255,.58)!important}
+.yt-play svg,.yt-card:not(.is-center) .yt-play svg{
+ fill:#f5f2eb!important;stroke:none!important;
+ filter:drop-shadow(0 1px 3px rgba(0,0,0,.65)) drop-shadow(0 0 6px rgba(0,0,0,.35))!important}
+.yt-card:hover .yt-play::before,.yt-card:focus-visible .yt-play::before{
+ background:linear-gradient(145deg,rgba(201,164,92,.55),rgba(201,164,92,.35))!important}
+/* Reflexiones: píldora cristal claro, texto tinta legible, disco claro */
+.gallery-action{
+ background:linear-gradient(165deg,rgba(255,255,255,.78),rgba(245,242,235,.58) 60%,rgba(238,231,216,.62))!important;
+ color:#282927!important;-webkit-text-fill-color:#282927!important;
+ border:1px solid rgba(255,255,255,.80)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -1px 0 rgba(255,255,255,.18),0 18px 40px rgba(24,24,20,.22)!important;
+ -webkit-backdrop-filter:blur(22px) saturate(175%)!important;backdrop-filter:blur(22px) saturate(175%)!important}
+.gallery-action span{
+ background:linear-gradient(145deg,rgba(255,255,255,.55),rgba(255,255,255,.25))!important;
+ border:1px solid rgba(40,41,39,.28)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.70),0 8px 20px rgba(24,24,20,.18)!important;
+ -webkit-backdrop-filter:blur(22px) saturate(175%);backdrop-filter:blur(22px) saturate(175%)}
+.gallery-action span::after{border-left-color:#282927!important}
+.image-button:hover .gallery-action{
+ background:linear-gradient(165deg,rgba(255,255,255,.88),rgba(245,242,235,.72))!important}
+
+/* v33 — triángulo play centrado matemático + óptico dentro del disco.
+   Path M8 5v14l11-7z: bbox x=8..19 (centro 13.5/24, +6.25% a la derecha)
+   y centroide x=11.67/24. Antes: SVG centrado + translateX(2px) = corrido.
+   Ahora: -4% del ancho SVG deja bbox apenas +2.25% y masa visual centrada. */
+.yt-play svg,.yt-card:not(.is-center) .yt-play svg{
+ position:absolute!important;inset:0!important;margin:auto!important;
+ transform:translateX(-4%)!important}
+.gallery-action span{position:relative!important}
+.gallery-action span::after{
+ position:absolute!important;left:50%!important;top:50%!important;
+ margin:0!important;transform:translate(-42%,-50%)!important}

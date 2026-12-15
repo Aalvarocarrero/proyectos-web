@@ -558,3 +558,15 @@ transform:translateY(-6px);background:rgba(255,255,255,.72)!important}
 .gallery-action span::after{border-left-color:#282927!important}
 .image-button:hover .gallery-action{
  background:linear-gradient(165deg,rgba(255,255,255,.88),rgba(245,242,235,.72))!important}
+
+/* v33 — triángulo play centrado matemático + óptico dentro del disco.
+   Path M8 5v14l11-7z: bbox x=8..19 (centro 13.5/24, +6.25% a la derecha)
+   y centroide x=11.67/24. Antes: SVG centrado + translateX(2px) = corrido.
+   Ahora: -4% del ancho SVG deja bbox apenas +2.25% y masa visual centrada. */
+.yt-play svg,.yt-card:not(.is-center) .yt-play svg{
+ position:absolute!important;inset:0!important;margin:auto!important;
+ transform:translateX(-4%)!important}
+.gallery-action span{position:relative!important}
+.gallery-action span::after{
+ position:absolute!important;left:50%!important;top:50%!important;
+ margin:0!important;transform:translate(-42%,-50%)!important}
