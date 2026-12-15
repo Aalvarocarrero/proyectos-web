@@ -518,3 +518,9 @@ transform:translateY(-6px);background:rgba(255,255,255,.72)!important}
 @media(max-width:640px){
  .yt-card:not(.is-center) .yt-thumb{width:128px!important;height:72px!important;aspect-ratio:auto!important;align-self:center}
 }
+
+/* v31 — centrado exacto por márgenes automáticos (sin calc/transform) */
+.yt-card .yt-thumb{position:relative!important}
+.yt-play,.yt-card:not(.is-center) .yt-play{position:absolute!important;inset:0!important;width:auto!important;height:auto!important}
+.yt-play::before,.yt-card:not(.is-center) .yt-play::before{position:absolute!important;inset:0!important;margin:auto!important;transform:none!important}
+.yt-play svg,.yt-card:not(.is-center) .yt-play svg{position:absolute!important;inset:0!important;margin:auto!important;transform:translateX(2px)!important}
