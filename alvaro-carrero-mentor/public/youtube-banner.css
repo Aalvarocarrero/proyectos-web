@@ -410,3 +410,56 @@ main p,main li{word-spacing:normal;overflow-wrap:break-word}
 .yt-card:not(.is-center) .yt-play::before{width:40px;height:40px;left:12px;bottom:12px}
 .yt-card:not(.is-center) .yt-play svg{width:15px!important;height:15px!important;max-width:15px;max-height:15px;margin:0 0 12.5px 16px}
 @media(max-width:760px){.yt-play::before{width:60px;height:60px}.yt-play svg{width:21px!important;height:21px!important}.yt-card:not(.is-center) .yt-play::before{width:36px;height:36px}.yt-card:not(.is-center) .yt-play svg{width:13px!important;height:13px!important;margin:0 0 11.5px 15px}}
+
+/* ===== v27: código visual EXACTO de la previsualización aprobada =====
+   Tokens demo: --glass blur(22px) saturate(175%), --specular,
+   --spring cubic-bezier(.22,1,.36,1), .play/.disc, .mini-play, .reveal */
+:root{--glass-blur:blur(22px) saturate(175%);--spring:cubic-bezier(.22,1,.36,1);
+--specular:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.12);
+--specular-dark:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.05)}
+/* Reproducción centrada perfecta: principal, pequeños y reflexiones.
+   Demo .play{inset:0;display:grid;place-items:center} .disc 84/68px */
+.yt-play,.yt-card:not(.is-center) .yt-play{position:absolute;inset:0;display:grid;place-items:center;padding:0;pointer-events:none}
+.yt-play::before,.yt-card:not(.is-center) .yt-play::before{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+width:84px;height:84px;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.55);
+box-shadow:var(--specular-dark),0 18px 40px rgba(0,0,0,.38);
+-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+transition:background .2s,transform .45s var(--spring)}
+.yt-card:not(.is-center) .yt-play::before{width:44px;height:44px;background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.5)}
+.yt-play svg,.yt-card:not(.is-center) .yt-play svg{position:relative;z-index:1;width:26px!important;height:26px!important;max-width:26px;max-height:26px;
+fill:#f5f2eb!important;stroke:none;margin:0 0 0 5px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45));transition:transform .45s var(--spring)}
+.yt-card:not(.is-center) .yt-play svg{width:15px!important;height:15px!important;max-width:15px;max-height:15px;margin:0 0 0 3px}
+.yt-card:hover .yt-play::before,.yt-card:focus-visible .yt-play::before{background:rgba(201,164,92,.55);transform:translate(-50%,-50%) scale(1.06)}
+@media(max-width:760px){.yt-play::before{width:68px;height:68px}.yt-play svg{width:21px!important;height:21px!important}
+.yt-card:not(.is-center) .yt-play::before{width:38px;height:38px}.yt-card:not(.is-center) .yt-play svg{width:13px!important;height:13px!important}}
+/* Publicaciones/reflexiones: píldora de cristal centrada, disco centrado */
+.gallery-action{left:50%!important;right:auto!important;bottom:14px;transform:translateX(-50%);
+display:inline-flex;align-items:center;justify-content:center;gap:12px;white-space:nowrap;
+background:rgba(40,41,39,.55)!important;color:#f5f2eb!important;border:1px solid rgba(255,255,255,.35);
+box-shadow:var(--specular-dark),0 18px 40px rgba(0,0,0,.32);
+-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+transition:transform .45s var(--spring),background .3s var(--spring)}
+.gallery-action span{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;
+background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.55);color:#f5f2eb;font-size:13px;padding-left:3px;
+-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.image-button:hover .gallery-action{transform:translateX(-50%) translateY(-3px);background:rgba(40,41,39,.68)!important}
+/* Banners de texto: cristal translúcido difuminado demo (.pillar/.reflex-row)
+   + desplazamiento al aparecer (.reveal) y al pasar (.45s spring) */
+.pillar-grid article,.mentoring-grid article,.community-grid article,.day-card,.question-card,.reflection-card,.big-quote,.english-band{
+background:rgba(255,255,255,.58)!important;border:1px solid rgba(255,255,255,.72)!important;border-radius:26px;
+box-shadow:var(--specular),0 26px 52px rgba(24,24,20,.12)!important;
+-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+transition:transform .45s var(--spring),background .35s var(--spring),opacity .85s var(--spring)}
+.pillar-grid article:hover,.mentoring-grid article:hover,.community-grid article:hover,.day-card:hover,.question-card:hover{
+transform:translateY(-6px);background:rgba(255,255,255,.72)!important}
+.yt-card,.side-card{transition:transform .45s var(--spring),background .35s var(--spring),opacity .35s}
+.yt-card:hover{transform:translateY(-5px)}
+.btn,.button,.chip-btn,.yt-btn,.text-link{transition:transform .4s var(--spring),background .3s,box-shadow .3s,color .3s,border-color .3s}
+.btn:hover,.button:hover,.chip-btn:hover,.yt-btn:hover{transform:translateY(-3px)}
+.btn:active,.button:active,.chip-btn:active,.yt-btn:active,.gallery-action:active{transform:scale(.97);transition:transform 100ms ease-out}
+.gallery-action:active{transform:translateX(-50%) scale(.97)}
+/* Aparición con desplazamiento demo: translateY(34px) scale(.985) -> none, .85s spring */
+.lg-reveal{opacity:0;transform:translateY(34px) scale(.985)}
+.lg-reveal.lg-in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.lg-reveal{opacity:1;transform:none;transition:none}
+.yt-card:hover,.pillar-grid article:hover,.mentoring-grid article:hover{transform:none}}

@@ -50,3 +50,11 @@
 /* liquid-glass-final */
 /*lg2*/
 /*lg3*/
+
+/* v27 reveal demo: banners de texto se desplazan con Liquid Glass al entrar */
+(function(){if(!('IntersectionObserver' in window))return;
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var els=document.querySelectorAll('.pillar-grid article,.mentoring-grid article,.community-grid article,.day-card,.question-card,.reflection-card,.section-head,.community-section,.mentoring,.reflections .wrap,.yt-card');
+els.forEach(function(el,i){el.classList.add('lg-reveal');el.style.transitionDelay=((i%3)*0.08)+'s'});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('lg-in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+els.forEach(function(el){io.observe(el)});})();
