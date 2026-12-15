@@ -46,3 +46,18 @@ main [id],main h1,section[id],form[id]{scroll-margin-top:16px}
 /* Menu open: background frozen, sheet scrolls inside (Liquid Glass). */
 html.site-menu-open,html.site-menu-open body{overscroll-behavior:none}
 html.site-menu-open [data-navigation] [data-site-nav]{touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+
+/* v20: menu open = background absolutely fixed (touch-action kills the
+   scroll gesture outside the sheet; sheet still scrolls inside). */
+html.site-menu-open body{touch-action:pinch-zoom}
+html.site-menu-open [data-navigation] [data-site-nav]{touch-action:pan-y pinch-zoom}
+
+/* v21: menu open = background absolutely fixed. Body is frozen by JS;
+   header pinned to viewport top so pill+sheet stay put; sheet scrolls inside. */
+html.site-menu-open{overflow:hidden;overscroll-behavior:none}
+html.site-menu-open body{overflow:hidden;touch-action:none}
+html.site-menu-open [data-navigation]{position:fixed;top:0;left:0;right:0;z-index:80}
+html.site-menu-open [data-navigation] [data-site-nav]{touch-action:pan-y pinch-zoom;overscroll-behavior:contain}
+/* v23 menu X on all pages */
+[data-nav-toggle][aria-expanded="true"] span{position:relative;color:transparent}
+[data-nav-toggle][aria-expanded="true"] span::after{content:"✕";position:absolute;inset:0;display:grid;place-items:center;color:var(--ink,#282927);font-size:18px}
