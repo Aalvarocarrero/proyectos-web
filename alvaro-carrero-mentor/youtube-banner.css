@@ -580,3 +580,8 @@ transform:translateY(-6px);background:rgba(255,255,255,.72)!important}
 .gallery .reflection-card .tag{padding:0 26px!important;margin:22px 0 10px!important;box-sizing:border-box!important}
 .gallery .reflection-card h3{padding:0 26px!important;margin:0!important;max-width:none!important;box-sizing:border-box!important;overflow-wrap:break-word}
 @media(max-width:760px){.gallery .reflection-card{padding-bottom:26px!important}.gallery .reflection-card .tag,.gallery .reflection-card h3{padding-left:24px!important;padding-right:24px!important}.gallery .reflection-card .gallery-media{height:clamp(300px,46svh,360px)!important}}
+
+/* v38: portadas verticales completas, sin recorte de texto */
+.gallery .reflection-card .gallery-media{height:clamp(440px,58svh,560px)!important;background:#1c1d1b!important}
+.gallery .reflection-card img{object-fit:contain!important;object-position:center!important;background:#1c1d1b!important}
+@media(max-width:760px){.gallery .reflection-card .gallery-media{height:clamp(460px,62svh,560px)!important}}
