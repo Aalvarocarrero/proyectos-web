@@ -463,3 +463,24 @@ transform:translateY(-6px);background:rgba(255,255,255,.72)!important}
 .lg-reveal.lg-in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.lg-reveal{opacity:1;transform:none;transition:none}
 .yt-card:hover,.pillar-grid article:hover,.mentoring-grid article:hover{transform:none}}
+
+/* v28 — demo .play/.disc + .mini-play, panel cristal, píldora legible */
+.yt-thumb{position:relative!important;overflow:hidden}
+.yt-play,.yt-card:not(.is-center) .yt-play{position:absolute!important;inset:0!important;display:block!important;padding:0!important;margin:0!important;pointer-events:none;z-index:2}
+.yt-play::before,.yt-card:not(.is-center) .yt-play::before{content:"";position:absolute!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;transform:translate(-50%,-50%)!important;border-radius:50%;background:rgba(28,29,27,.58)!important;border:1px solid rgba(255,255,255,.62)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 14px 34px rgba(0,0,0,.34)!important;-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%)}
+.yt-play::before{width:84px;height:84px}
+.yt-card:not(.is-center) .yt-play::before{width:44px;height:44px}
+.yt-play svg,.yt-card:not(.is-center) .yt-play svg{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-38%,-50%)!important;margin:0!important;z-index:3;fill:#f5f2eb!important;stroke:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+.yt-play svg{width:26px!important;height:26px!important;max-width:26px;max-height:26px}
+.yt-card:not(.is-center) .yt-play svg{width:15px!important;height:15px!important;max-width:15px;max-height:15px}
+.yt-card:hover .yt-play::before,.yt-card:focus-visible .yt-play::before{background:rgba(201,164,92,.62)!important;transform:translate(-50%,-50%) scale(1.06)!important}
+@media(max-width:760px){.yt-play::before{width:68px;height:68px}.yt-card:not(.is-center) .yt-play::before{width:38px;height:38px}.yt-play svg{width:21px!important;height:21px!important}.yt-card:not(.is-center) .yt-play svg{width:13px!important;height:13px!important}}
+/* Texto del banner sobre panel de cristal (demo) */
+.yt-banner .wrap>.eyebrow,.yt-banner .wrap>h2,.yt-banner .wrap>.yt-lead{position:relative;z-index:1}
+.yt-banner .wrap>h2,.yt-banner .wrap>.yt-lead{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 18px 44px rgba(0,0,0,.20);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border-radius:26px;padding:18px 22px}
+.yt-meta{display:block;background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.30);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border-radius:20px;padding:14px 18px;margin:12px}
+@media(max-width:760px){.yt-banner .wrap>h2,.yt-banner .wrap>.yt-lead{padding:16px 18px}.yt-meta{margin:10px;padding:12px 16px}}
+/* Píldora reflexiones: opacidad legible, sin fantasma */
+.gallery-action{background:rgba(28,29,27,.88)!important;border:1px solid rgba(255,255,255,.42)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.38),0 18px 40px rgba(0,0,0,.34)!important;-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%)}
+.gallery-action span{background:rgba(255,255,255,.22)!important;border-color:rgba(255,255,255,.68)!important}
+.image-button:hover .gallery-action{background:rgba(28,29,27,.94)!important}
