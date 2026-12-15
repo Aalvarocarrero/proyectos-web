@@ -210,3 +210,24 @@ input[type=submit],button[type=submit]{
 /* liquid-glass-final */
 /*lg2*/
 /*lg3*/
+
+/* ===== v17 fidelity fix: brand-colour logos, safe padding, spring glass ===== */
+.yt-btn span,.footer nav a span{color:var(--ink)}
+.yt-btn[href*="spotify.com"] svg{color:#1db954}
+.yt-btn[href*="podcasts.apple.com"] svg{color:#872ec4}
+.yt-btn[href*="music.amazon"] svg{color:#ff9900}
+.yt-btn[href*="youtube.com"] svg,.footer nav a[href*="youtube.com"] svg{color:#ff0000}
+.yt-btn[href*="instagram.com"] svg,.footer nav a[href*="instagram.com"] svg{color:#d62976}
+.yt-btn[href*="tiktok.com"] svg,.footer nav a[href*="tiktok.com"] svg{color:#111;filter:drop-shadow(1.5px 0 0 rgba(37,244,238,.85)) drop-shadow(-1.5px 0 0 rgba(254,44,85,.85))}
+.yt-btn[href*="facebook.com"] svg,.footer nav a[href*="facebook.com"] svg{color:#1877f2}
+.yt-btn[href*="threads.com"] svg,.footer nav a[href*="threads.com"] svg{color:#000}
+.yt-btn[href*="x.com"] svg,.footer nav a[href*="x.com"] svg{color:#000}
+.yt-btn[href*="pinterest.com"] svg,.footer nav a[href*="pinterest.com"] svg{color:#e60023}
+.yt-btn[href*="linkedin.com"] svg{color:#0a66c2}
+.yt-banner .wrap,.manifesto .wrap,.subscribe-banner .wrap{padding-left:max(28px,6vw);padding-right:max(28px,6vw)}
+.yt-banner h2,.yt-lead,.yt-group h3,.yt-group p{overflow-wrap:break-word}
+:root{--glass-blur:blur(22px) saturate(180%);--glass-shadow:0 18px 40px rgba(28,29,27,.20),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.35),inset 1px 0 0 rgba(255,255,255,.45)}
+.yt-btn,.button,.yt-subscribe,.footer nav a,[data-nav-toggle].site-menu-toggle,.header nav a{transition:transform .45s cubic-bezier(.34,1.56,.64,1),border-color .25s ease,background .25s ease,box-shadow .25s ease}
+.yt-btn:hover,.footer nav a:hover{transform:translateY(-3px);box-shadow:0 22px 44px rgba(28,29,27,.24),inset 0 1px 0 #fff}
+.yt-btn:active,.footer nav a:active{transform:scale(.96)}
+@media(prefers-reduced-motion:reduce){.yt-btn,.button,.yt-subscribe,.footer nav a{transition:none}}
