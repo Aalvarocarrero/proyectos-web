@@ -585,3 +585,8 @@ transform:translateY(-6px);background:rgba(255,255,255,.72)!important}
 .gallery .reflection-card .gallery-media{height:clamp(440px,58svh,560px)!important;background:#1c1d1b!important}
 .gallery .reflection-card img{object-fit:contain!important;object-position:center!important;background:#1c1d1b!important}
 @media(max-width:760px){.gallery .reflection-card .gallery-media{height:clamp(460px,62svh,560px)!important}}
+
+/* v39: pie de portada libre — franja inferior para la píldora Ver video,
+   la portada completa (incl. pie Mentor/youtube) queda por encima. */
+.gallery .reflection-card .gallery-media{height:calc(clamp(440px,58svh,560px) + 92px)!important;padding-bottom:92px!important;box-sizing:border-box!important}
+@media(max-width:760px){.gallery .reflection-card .gallery-media{height:calc(clamp(460px,62svh,560px) + 92px)!important}}
