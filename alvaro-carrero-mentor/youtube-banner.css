@@ -1,0 +1,233 @@
+
+/* YouTube banner + professional UI/UX layer (visual only, 2026-12-15).
+   Brand: paper #f5f2eb, ink #282927, gold #9b7738, Georgia + Montserrat.
+   Dark banner section so the video stands out like cinema against the light site. */
+:root{--paper:#f5f2eb;--ink:#282927;--gold:#9b7738;--line:#d6d1c6;--muted:#64645e}
+html{scroll-padding-top:96px}
+body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+a,button{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.header[data-navigation]{position:sticky;top:0;z-index:60;background:var(--paper)}
+.header nav a{min-height:44px;display:inline-flex;align-items:center}
+.button,.text-link{min-height:48px}
+footer a{min-height:44px;display:inline-flex;align-items:center}
+.yt-banner{background:#1c1d1b;color:#f5f2eb;padding:clamp(36px,6vw,72px) 0 clamp(40px,6vw,76px)}
+.yt-banner .eyebrow{color:#d8c49a}
+.yt-banner h2{color:#f5f2eb;max-width:16ch;margin:14px 0 14px}
+.yt-banner h2 em{color:#d8c49a}
+.yt-lead{max-width:62ch;color:#e8e2d4;font-size:16px;line-height:1.75;margin:0 0 8px}
+.yt-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:22px 0 30px}
+.yt-subscribe{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:14px 26px;background:#f5f2eb;color:#1c1d1b;font-weight:600;font-size:14px;border:1px solid #f5f2eb;border-radius:999px}
+.yt-subscribe:hover{background:#d8c49a;border-color:#d8c49a}
+.yt-subscribe svg{width:24px;height:24px;flex:none}
+.yt-channel-link{display:inline-flex;align-items:center;min-height:48px;color:#f5f2eb;text-decoration:underline;text-underline-offset:6px;font-size:14px}
+.yt-stage{display:grid;grid-template-columns:1fr 1.35fr 1fr;gap:18px;align-items:stretch}
+.yt-card{position:relative;display:flex;flex-direction:column;text-align:left;background:#262724;border:1px solid #3a3b37;border-radius:14px;overflow:hidden;color:#f5f2eb;padding:0;cursor:pointer;font:inherit;width:100%}
+.yt-card:hover{border-color:#9b7738}
+.yt-card .yt-thumb{position:relative;display:block;aspect-ratio:16/9;background:#111}
+.yt-card img{width:100%;height:100%;object-fit:cover;display:block}
+.yt-play{position:absolute;inset:0;display:grid;place-items:center}
+.yt-play span{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:rgba(28,29,27,.82);border:1px solid #d8c49a;color:#f5f2eb;font-size:22px;padding-left:4px}
+.yt-card.is-center .yt-play span{width:76px;height:76px;font-size:26px}
+.yt-meta{display:block;padding:16px 18px 18px}
+.yt-meta strong{display:block;font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(18px,2vw,23px);line-height:1.25;letter-spacing:-.02em}
+.yt-card.is-center .yt-meta strong{font-size:clamp(22px,2.6vw,30px)}
+.yt-meta small{display:block;margin-top:8px;color:#cfc7b4;font-size:12px;letter-spacing:.4px}
+.yt-frame{aspect-ratio:16/9;width:100%;border:0;display:block;background:#000}
+.yt-group{margin-top:38px;border-top:1px solid #3a3b37;padding-top:26px}
+.yt-group h3{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(24px,3vw,34px);letter-spacing:-.03em;margin:0 0 6px;color:#f5f2eb}
+.yt-group p{color:#cfc7b4;font-size:14px;margin:0 0 18px;max-width:62ch}
+.yt-buttons{display:flex;flex-wrap:wrap;gap:12px}
+.yt-btn{display:inline-flex;align-items:center;gap:11px;min-height:52px;padding:12px 20px;border:1px solid #55564f;border-radius:999px;color:#f5f2eb;font-size:14px;font-weight:600;background:rgba(245,242,235,.04)}
+.yt-btn:hover{border-color:#d8c49a;background:rgba(245,242,235,.1)}
+.yt-btn svg{width:22px;height:22px;flex:none}
+@media(max-width:860px){
+ .yt-stage{grid-template-columns:1fr}
+ .yt-card.is-center{order:-1}
+ .yt-banner{padding-top:34px}
+ .yt-actions{flex-direction:column;align-items:stretch}
+ .yt-subscribe{justify-content:center;width:100%}
+ .yt-channel-link{justify-content:center}
+ .yt-buttons{display:grid;grid-template-columns:1fr 1fr}
+ .yt-btn{justify-content:center;padding:12px 10px;font-size:13px}
+}
+@media(max-width:420px){.yt-buttons{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+
+/* Fidelity to approved preview (2026-12-15 correction), exact values from
+   artifact previsualizacion-banner-youtube-inicio. Visual only. */
+/* Menu: pill with icon + "Menú", 48px, paper bg, ink border (preview) */
+@media(max-width:1060px){
+ [data-nav-toggle].site-menu-toggle{display:inline-flex;width:auto;min-width:0;min-height:48px;flex-direction:row;align-items:center;gap:10px;padding:10px 16px;background:transparent;color:#282927;border:1px solid #282927;border-radius:999px}
+ [data-nav-toggle].site-menu-toggle::after{content:"Menú";font:600 12px Montserrat,Arial,sans-serif}
+ html[lang="en"] [data-nav-toggle].site-menu-toggle::after{content:"Menu"}
+ [data-nav-toggle].site-menu-toggle span{width:18px;background:#282927;box-shadow:0 6px 0 #282927,0 -6px 0 #282927}
+ [data-nav-toggle].site-menu-toggle span+span{display:none}
+ [data-navigation] [data-site-nav] a{min-height:50px;padding:14px 2px;border-bottom:1px solid #d6d1c6}
+ [data-navigation] [data-site-nav] a:last-child{border-bottom:0}
+}
+/* Stage exact preview proportions: 1fr / 1.55fr / 1fr, sides centred */
+.yt-banner{background:#282927;padding:clamp(36px,5vw,68px) 0 clamp(34px,4.5vw,56px)}
+.yt-stage{grid-template-columns:1fr 1.55fr 1fr;gap:clamp(20px,3vw,40px);align-items:center}
+.yt-card.is-center{border-color:#45453f;box-shadow:0 18px 44px rgba(24,24,20,.22);border-radius:14px}
+.yt-card.is-center .yt-play span{width:84px;height:84px}
+.yt-card:not(.is-center){padding:10px;border-radius:16px}
+.yt-card:not(.is-center) .yt-thumb{border-radius:12px;overflow:hidden}
+.yt-card:not(.is-center) .yt-play{place-items:end start;padding:12px}
+.yt-card:not(.is-center) .yt-play span{width:44px;height:44px;font-size:15px}
+.yt-card:not(.is-center) .yt-meta{padding:16px 2px 4px}
+.yt-card:not(.is-center) .yt-meta strong{font-size:20px}
+.yt-card.is-center .yt-meta{padding:18px 2px 4px}
+.yt-card.is-center .yt-meta strong{font-size:clamp(21px,2vw,27px)}
+/* Podcast buttons: paper pills (white logo background as approved) */
+.yt-group{margin-top:clamp(34px,4.5vw,54px);padding-top:clamp(26px,3.5vw,38px);border-top-color:#45453f}
+.yt-buttons{gap:12px;justify-content:flex-start}
+.yt-btn{min-height:56px;padding:12px 20px;gap:11px;background:#f5f2eb;color:#282927;border:1px solid #f5f2eb;font-size:13px;font-weight:700;box-shadow:0 12px 28px rgba(0,0,0,.32);transition:transform .18s ease}
+.yt-btn:hover{background:#fff;border-color:#fff;transform:translateY(-3px)}
+.yt-btn svg{width:24px;height:24px;background:#fff;color:#1c1d1b;border-radius:6px}
+/* Social row: transparent pills, white logo tiles, left aligned */
+.yt-group+.yt-group{margin-top:24px;border-top:0;padding-top:0}
+.yt-group+.yt-group .yt-buttons{gap:6px 10px}
+.yt-group+.yt-group .yt-btn{min-height:44px;padding:8px 15px 8px 8px;background:transparent;color:#f5f2eb;border-color:#45453f;font-size:12px;font-weight:600;box-shadow:none}
+.yt-group+.yt-group .yt-btn:hover{border-color:#c9a45c;transform:none}
+.yt-group+.yt-group .yt-btn svg{width:30px;height:30px;padding:5px;box-sizing:border-box;border-radius:8px}
+.yt-subscribe svg{background:#fff;color:#c00;border-radius:6px;padding:3px;box-sizing:border-box;width:30px;height:30px}
+@media(max-width:1020px){
+ .yt-stage{grid-template-columns:1fr 1fr;align-items:start}
+ .yt-card.is-center{grid-column:1/-1;order:-1}
+}
+@media(max-width:640px){
+ .yt-banner{padding:30px 0 34px}
+ .yt-stage{grid-template-columns:1fr;gap:14px}
+ .yt-card.is-center .yt-play span{width:68px;height:68px}
+ .yt-card:not(.is-center){display:grid;grid-template-columns:138px 1fr;gap:16px;padding:8px;align-items:center}
+ .yt-card:not(.is-center) .yt-meta{padding:0}
+ .yt-card:not(.is-center) .yt-meta strong{font-size:17.5px}
+ .yt-card:not(.is-center) .yt-play span{width:38px;height:38px}
+ .yt-buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ .yt-btn{justify-content:center;min-height:58px;padding:12px 10px;font-size:12.5px}
+ .yt-group+.yt-group .yt-buttons{display:flex;flex-wrap:wrap}
+ .yt-group+.yt-group .yt-btn{min-height:46px}
+}
+
+/* ===== Liquid Glass unified identity (approved 2026-12-15, visual only) =====
+   One line everywhere: same translucent blurred glass, specular edge, radius,
+   shadow, press response and scroll behaviour on every button/banner/card. */
+:root{--glass:linear-gradient(135deg,rgba(255,255,255,.72),rgba(255,255,255,.38));
+--glass-dark:linear-gradient(135deg,rgba(245,242,235,.20),rgba(245,242,235,.08));
+--glass-edge:rgba(255,255,255,.75);--glass-shadow:0 14px 34px rgba(28,29,27,.16),inset 0 1px 0 rgba(255,255,255,.85),inset 0 -1px 0 rgba(255,255,255,.25);
+--glass-blur:blur(18px) saturate(160%);--glass-radius:22px;--press:scale(.97)}
+*,*::before,*::after{animation:none!important}
+.button,.button.dark,.text-link,.yt-subscribe,.yt-channel-link,.subscribe-banner a,
+[data-nav-toggle].site-menu-toggle,.footer nav a,.rail-controls button,.gallery-action,
+input[type=submit],button[type=submit]{
+ background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+ border:1px solid var(--glass-edge);border-radius:999px;box-shadow:var(--glass-shadow);
+ transition:transform .18s ease,border-color .18s ease,background .18s ease}
+.button,.button.dark{color:var(--ink)}
+.button:active,.yt-subscribe:active,.yt-btn:active,.footer nav a:active,
+[data-nav-toggle].site-menu-toggle:active{transform:var(--press)}
+.button:hover,.yt-subscribe:hover,.footer nav a:hover{border-color:var(--gold)}
+.reflection-card,.question-card,.podcast-mini-card,.pillar-grid>*,
+.mentoring-grid>*,.resource-subscribe,.yt-card{
+ background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+ border:1px solid var(--glass-edge);border-radius:var(--glass-radius);box-shadow:var(--glass-shadow)}
+.yt-card{background:var(--glass-dark);color:#f5f2eb}
+.subscribe-banner{background:rgba(40,41,39,.88);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur)}
+.subscribe-banner a{color:#f5f2eb;background:var(--glass-dark)}
+/* Header + brand pill: same difuminación as "Álvaro Carrero · Mentor" */
+.header[data-navigation],.fb-header[data-navigation]{
+ background:linear-gradient(135deg,rgba(245,242,235,.78),rgba(245,242,235,.55));
+ -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+ border-bottom:1px solid var(--glass-edge);box-shadow:0 10px 30px rgba(28,29,27,.08)}
+.header .wordmark,.footer .wordmark{
+ background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+ border:1px solid var(--glass-edge);border-radius:999px;box-shadow:var(--glass-shadow);
+ padding:8px 18px;display:inline-block}
+.header nav a{border-radius:999px;padding-left:12px;padding-right:12px;transition:background .18s ease,transform .18s ease}
+.header nav a:hover{background:rgba(255,255,255,.55)}
+.header nav a:active{transform:var(--press)}
+/* Menu pill + glass sheet: scrolls inside, background never blocked */
+@media(max-width:1060px){
+ [data-nav-toggle].site-menu-toggle{display:inline-flex;width:auto;min-width:0;min-height:48px;
+  flex-direction:row;align-items:center;gap:10px;padding:10px 18px;color:var(--ink)}
+ [data-nav-toggle].site-menu-toggle::after{content:"Menú";font:600 12px Montserrat,Arial,sans-serif}
+ html[lang="en"] [data-nav-toggle].site-menu-toggle::after{content:"Menu"}
+ [data-nav-toggle].site-menu-toggle span{width:18px;height:2px;background:var(--ink);box-shadow:0 6px 0 var(--ink),0 -6px 0 var(--ink)}
+ [data-nav-toggle].site-menu-toggle span+span{display:none}
+ [data-navigation] [data-site-nav]{
+  background:linear-gradient(160deg,rgba(250,248,242,.88),rgba(245,242,235,.72));
+  -webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);
+  border:1px solid var(--glass-edge);border-radius:0 0 var(--glass-radius) var(--glass-radius);
+  box-shadow:0 24px 48px rgba(28,29,27,.18);
+  max-height:min(72dvh,600px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;
+  -webkit-overflow-scrolling:touch}
+ [data-navigation] [data-site-nav] a{min-height:50px;padding:12px 14px;border-bottom:1px solid rgba(214,209,198,.6)}
+ [data-navigation] [data-site-nav] a:last-child{border-bottom:0}
+}
+/* Podcast + social: quiet circles, same diameter, white translucent blurred */
+.yt-group{text-align:center}
+.yt-group p{margin-left:auto;margin-right:auto}
+.yt-buttons{display:grid;justify-content:center;gap:16px;margin:0 auto}
+.yt-group .yt-buttons{grid-template-columns:repeat(4,96px)}
+.yt-group+.yt-group .yt-buttons{grid-template-columns:repeat(7,96px)}
+.yt-btn,.yt-group+.yt-group .yt-btn{
+ width:96px;height:96px;min-height:96px;padding:12px 6px;border-radius:50%;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+ background:linear-gradient(135deg,rgba(255,255,255,.88),rgba(255,255,255,.55));
+ -webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);
+ border:1px solid var(--glass-edge);box-shadow:var(--glass-shadow);
+ color:var(--ink);font-size:10.5px;font-weight:700;line-height:1.15;text-align:center;
+ transition:transform .18s ease,border-color .18s ease}
+.yt-btn:hover,.yt-group+.yt-group .yt-btn:hover{transform:none;border-color:var(--gold);background:linear-gradient(135deg,rgba(255,255,255,.95),rgba(255,255,255,.65))}
+.yt-btn svg,.yt-group+.yt-group .yt-btn svg{width:30px;height:30px;padding:0;background:transparent;color:var(--ink);border-radius:0;flex:none}
+.yt-subscribe svg{background:transparent;color:#c00;width:26px;height:26px;padding:0}
+/* Footer socials: same glass identity, logo circles */
+.footer nav{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.footer nav a{width:64px;height:64px;min-height:64px;padding:8px 4px;border-radius:50%;
+ flex-direction:column;justify-content:center;gap:3px;font-size:9px;font-weight:700;color:var(--ink);text-align:center;line-height:1.1}
+.footer nav a svg{width:22px;height:22px;flex:none}
+@media(max-width:860px){
+ .yt-group .yt-buttons{grid-template-columns:repeat(4,78px);gap:10px}
+ .yt-group+.yt-group .yt-buttons{grid-template-columns:repeat(4,78px);gap:10px}
+ .yt-btn,.yt-group+.yt-group .yt-btn{width:78px;height:78px;min-height:78px;font-size:9.5px}
+ .yt-btn svg,.yt-group+.yt-group .yt-btn svg{width:25px;height:25px}
+}
+@media(max-width:380px){
+ .yt-group .yt-buttons,.yt-group+.yt-group .yt-buttons{grid-template-columns:repeat(4,70px);gap:8px}
+ .yt-btn,.yt-group+.yt-group .yt-btn{width:70px;height:70px;min-height:70px}
+}
+@media(prefers-reduced-transparency:reduce){
+ .button,.yt-btn,.footer nav a,.header[data-navigation],[data-navigation] [data-site-nav],
+ .reflection-card,.question-card,.podcast-mini-card,.header .wordmark,.footer .wordmark{
+  background:#f5f2eb;-webkit-backdrop-filter:none;backdrop-filter:none}
+ .yt-btn{background:#fff}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* liquid-glass-final */
+/*lg2*/
+/*lg3*/
+
+/* ===== v17 fidelity fix: brand-colour logos, safe padding, spring glass ===== */
+.yt-btn span,.footer nav a span{color:var(--ink)}
+.yt-btn[href*="spotify.com"] svg{color:#1db954}
+.yt-btn[href*="podcasts.apple.com"] svg{color:#872ec4}
+.yt-btn[href*="music.amazon"] svg{color:#ff9900}
+.yt-btn[href*="youtube.com"] svg,.footer nav a[href*="youtube.com"] svg{color:#ff0000}
+.yt-btn[href*="instagram.com"] svg,.footer nav a[href*="instagram.com"] svg{color:#d62976}
+.yt-btn[href*="tiktok.com"] svg,.footer nav a[href*="tiktok.com"] svg{color:#111;filter:drop-shadow(1.5px 0 0 rgba(37,244,238,.85)) drop-shadow(-1.5px 0 0 rgba(254,44,85,.85))}
+.yt-btn[href*="facebook.com"] svg,.footer nav a[href*="facebook.com"] svg{color:#1877f2}
+.yt-btn[href*="threads.com"] svg,.footer nav a[href*="threads.com"] svg{color:#000}
+.yt-btn[href*="x.com"] svg,.footer nav a[href*="x.com"] svg{color:#000}
+.yt-btn[href*="pinterest.com"] svg,.footer nav a[href*="pinterest.com"] svg{color:#e60023}
+.yt-btn[href*="linkedin.com"] svg{color:#0a66c2}
+.yt-banner .wrap,.manifesto .wrap,.subscribe-banner .wrap{padding-left:max(28px,6vw);padding-right:max(28px,6vw)}
+.yt-banner h2,.yt-lead,.yt-group h3,.yt-group p{overflow-wrap:break-word}
+:root{--glass-blur:blur(22px) saturate(180%);--glass-shadow:0 18px 40px rgba(28,29,27,.20),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.35),inset 1px 0 0 rgba(255,255,255,.45)}
+.yt-btn,.button,.yt-subscribe,.footer nav a,[data-nav-toggle].site-menu-toggle,.header nav a{transition:transform .45s cubic-bezier(.34,1.56,.64,1),border-color .25s ease,background .25s ease,box-shadow .25s ease}
+.yt-btn:hover,.footer nav a:hover{transform:translateY(-3px);box-shadow:0 22px 44px rgba(28,29,27,.24),inset 0 1px 0 #fff}
+.yt-btn:active,.footer nav a:active{transform:scale(.96)}
+@media(prefers-reduced-motion:reduce){.yt-btn,.button,.yt-subscribe,.footer nav a{transition:none}}
