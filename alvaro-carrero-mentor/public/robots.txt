@@ -1,2 +1,8 @@
 User-agent: *
-Disallow: /
+Allow: /
+Disallow: /api/
+Disallow: /feedback/
+Disallow: /en/feedback/
+Disallow: /sesion/
+Disallow: /en/session/
+Sitemap: https://alvarocarreromentor.com/sitemap.xml

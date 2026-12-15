@@ -2,6 +2,13 @@
  'use strict';
  const header=document.querySelector('[data-navigation]');if(!header)return;
  const button=header.querySelector('[data-nav-toggle]'),nav=header.querySelector('[data-site-nav]');if(!button||!nav)return;
+ // Match anchor offsets to the actual sticky header, including wrapped menus.
+ function syncHeaderOffset(){const height=Math.ceil(header.getBoundingClientRect().height);if(height>0)document.documentElement.style.setProperty('--site-header-offset',height+'px')}
+ syncHeaderOffset();
+ if(typeof ResizeObserver!=='undefined'){new ResizeObserver(syncHeaderOffset).observe(header)}
+ else window.addEventListener('resize',syncHeaderOffset);
+ window.addEventListener('pageshow',syncHeaderOffset);
+ if(document.fonts?.ready)document.fonts.ready.then(syncHeaderOffset);
  const english=document.documentElement.lang==='en';
  const mobile=matchMedia('(max-width: 760px)');
  function close(restoreFocus=false){nav.classList.remove('open');button.setAttribute('aria-expanded','false');button.setAttribute('aria-label',english?'Open menu':'Abrir menú');if(restoreFocus)button.focus()}
