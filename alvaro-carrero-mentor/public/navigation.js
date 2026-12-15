@@ -11,8 +11,55 @@
  if(document.fonts?.ready)document.fonts.ready.then(syncHeaderOffset);
  const english=document.documentElement.lang==='en';
  const mobile=matchMedia('(max-width: 760px)');
- function close(restoreFocus=false){nav.classList.remove('open');button.setAttribute('aria-expanded','false');button.setAttribute('aria-label',english?'Open menu':'Abrir menú');if(restoreFocus)button.focus()}
- function open(){if(!mobile.matches)return;nav.classList.add('open');button.setAttribute('aria-expanded','true');button.setAttribute('aria-label',english?'Close menu':'Cerrar menú')}
+ // Scroll lock (Liquid Glass menu): while open the background must not move
+ // at all. No position:fixed/overflow on body (that breaks the sticky pill
+ // and the iPhone gesture); instead cancel gestures outside the sheet,
+ // cancel scroll-chaining at the sheet edges, and snap any stray window
+ // scroll (keyboard/scrollbar) straight back to the locked position.
+ let lockedY=null,lastTouchY=null,restoring=false;
+ function sheetCanScroll(deltaY){
+  if(nav.scrollHeight<=nav.clientHeight+1)return false;
+  if(deltaY>0)return nav.scrollTop+nav.clientHeight<nav.scrollHeight-1;
+  if(deltaY<0)return nav.scrollTop>0;
+  return true;
+ }
+ function onTouchStart(event){lastTouchY=event.touches&&event.touches[0]?event.touches[0].clientY:null}
+ function onTouchMove(event){
+  if(event.touches&&event.touches.length>1)return; // keep pinch zoom
+  const touch=event.touches&&event.touches[0];if(!touch){event.preventDefault();return}
+  const deltaY=lastTouchY===null?0:lastTouchY-touch.clientY;lastTouchY=touch.clientY;
+  if(nav.contains(event.target)&&sheetCanScroll(deltaY))return;
+  event.preventDefault();
+ }
+ function onWheel(event){
+  if(nav.contains(event.target)&&sheetCanScroll(event.deltaY))return;
+  event.preventDefault();
+ }
+ function onScroll(){
+  if(lockedY===null||restoring||window.scrollY===lockedY)return;
+  restoring=true;
+  const root=document.documentElement,previous=root.style.scrollBehavior;
+  root.style.scrollBehavior='auto';window.scrollTo(0,lockedY);root.style.scrollBehavior=previous;
+  restoring=false;
+ }
+ function lockScroll(){
+  if(lockedY!==null)return;lockedY=window.scrollY;lastTouchY=null;
+  document.documentElement.classList.add('site-menu-open');
+  document.addEventListener('touchstart',onTouchStart,{passive:true});
+  document.addEventListener('touchmove',onTouchMove,{passive:false});
+  document.addEventListener('wheel',onWheel,{passive:false});
+  window.addEventListener('scroll',onScroll,{passive:true});
+ }
+ function unlockScroll(){
+  if(lockedY===null)return;lockedY=null;lastTouchY=null;
+  document.documentElement.classList.remove('site-menu-open');
+  document.removeEventListener('touchstart',onTouchStart);
+  document.removeEventListener('touchmove',onTouchMove);
+  document.removeEventListener('wheel',onWheel);
+  window.removeEventListener('scroll',onScroll);
+ }
+ function close(restoreFocus=false){unlockScroll();nav.classList.remove('open');button.setAttribute('aria-expanded','false');button.setAttribute('aria-label',english?'Open menu':'Abrir menú');if(restoreFocus)button.focus()}
+ function open(){if(!mobile.matches)return;lockScroll();nav.classList.add('open');button.setAttribute('aria-expanded','true');button.setAttribute('aria-label',english?'Close menu':'Cerrar menú')}
  button.addEventListener('click',()=>button.getAttribute('aria-expanded')==='true'?close():open());
  nav.querySelectorAll('a[href]').forEach(link=>{const target=new URL(link.href,location.href);if(target.origin===location.origin&&target.pathname===location.pathname&&!target.hash){link.setAttribute('aria-current','page');if(!link.hasAttribute('lang'))link.setAttribute('data-current-page','')}});
  nav.addEventListener('click',event=>{
@@ -31,3 +78,5 @@
  if(mobile.addEventListener)mobile.addEventListener('change',()=>close());else mobile.addListener(()=>close());
  close();
 })();
+
+/* menu-scroll-lock v18 */
